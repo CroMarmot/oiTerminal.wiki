@@ -1,6 +1,6 @@
 # 工作逻辑
 
-## parser.py
+## contest.py/problem.py
 1. 通过模拟网页请求获取比赛页面
 2. 通过`oiTerminal/platforms`的具体实现提取 题目描述和样例
 3. 生成文件`dist/比赛平台名/比赛id/题目号.{in/out}.测试点号`
@@ -14,7 +14,7 @@
 2. 带`--oj`参数,例如`--oj cf`,模拟网页请求cf，获取语言支持 键值对。(相关配置`config.json`的`up_lang`字段)
 
 ## test.py
-1. 读取`parser.py`生成的`state.json`（见上）只关心`contestId`和`lang`字段
+1. 读取`contest.py/problem.py`生成的`state.json`（见上）只关心`contestId`和`lang`字段
 2. 创建`TEST`文件夹，把代码复制到TEST中，例如`A.cpp`复制到`TEST/Main.cpp`
 3. 调用 编译 运行 命令，配置见`lang.json`
 4. 获取运行时间，比较结果，如果结果不同调用diff展示差异
