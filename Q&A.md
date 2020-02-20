@@ -42,3 +42,7 @@ Windows 支持了 [WSL(Windows Subsystem Linux)](https://docs.microsoft.com/en-u
 ```
 
 左侧一列是这种语言的`id`，右侧是描述，你需要在`config.json`配置`up_lang`字段为对应`id`即可,注意是字符串,不要漏掉双引号
+
+## Codeforces handle配置 可以填邮箱吗
+
+目前根据实现来说，填写邮箱可以模拟登录和提交，但是在获取提交结果时，目前用的是官方的api，官方api不支持邮箱，所以无法拉去结果。
