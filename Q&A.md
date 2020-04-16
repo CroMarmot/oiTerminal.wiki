@@ -1,34 +1,34 @@
-## 我是Windows用户，如何使用这个工具?
+## I'm using Windows, how can i use this tool?
 
-Windows 支持了 [WSL(Windows Subsystem Linux)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) !
+Windows now is supporting [WSL(Windows Subsystem Linux)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) !
 
-以及 [Announcing WSL 2](https://devblogs.microsoft.com/commandline/announcing-wsl-2/)
+and [Announcing WSL 2](https://devblogs.microsoft.com/commandline/announcing-wsl-2/)
 
-你可以在上面运行Ubuntu或其它版本linux
+you can run ubuntu or other linux distribution on windows
 
-直接在windows上运行可能有写功能无法使用，例如编译和测试是通过系统命令实现的
+using this tool directly on windows may have some bugs. cause of some function is base on linux system command.
 
-## 我的编译工具不是`clang++`是`g++/gcc` 或者我是使用`pypy`而不是`python3`等编译器问题
+## my compilation tool is `g++/gcc` instead of `clang++`, or I'm using `pypy` instead of `python3` ...
 
-首先本工具没有安装各种语言的编译器，这需要你自己安装。
+at first, you should install compilation tool by your self.
 
-对于编译器的调用，在`lang.py`文件中配置即可
+you can config the compliation call in `lang.py`
 
-## `--ignore-trailing-space` 不支持
+## `--ignore-trailing-space` not support
 
-测试输出目前采用的是调用`diff`命令，而macOS或者其它某些OS的diff命令可能参数不同，一个办法是安装一个gnu版本的diff，另一个办法是修改`test.py`顶部的两个`diff_cmd` 和 `show_diff_cmd`，改为你的比较工具，和展示差异的命令
+now, the tool is using `diff` command to compare output, however macOS or some other OS may have different `diff` tool with different arguments. One solution is installing gnu's version `diff`，another way is modify `diff_cmd` and `show_diff_cmd` in the top of `test.py`.
 
-## 我希望换一个本地语言，本地编译器，或希望新增一个语言
+## I want to change a local language/ local compiler , or add a new program language
 
-配置`lang.json`可以自定义本地的语言
+config `lang.json` for local language
 
-调用`lang.py`可以查看当前lang.json里的配置
+run `lang.py` can take a view of current configuration in `lang.json`
 
-配置`config.json`可以为不同平台配置所需要使用的本地语言(和`lang.json`里对应即可)
+modify `config.json` to support different platform in different language(according to the field in `lang.json`)
 
-## OJ提交语言如何配置？
+## OJ remote language configuration？
 
-例如`./lang.py --oj cf`可以查看Codeforces支持的语言，输出如
+run `./lang.py --oj cf` can take a look of Codeforces' supported language, like below:
 
 ```
 43	GNU GCC C11 5.1.0
@@ -41,8 +41,8 @@ Windows 支持了 [WSL(Windows Subsystem Linux)](https://docs.microsoft.com/en-u
 ...
 ```
 
-左侧一列是这种语言的`id`，右侧是描述，你需要在`config.json`配置`up_lang`字段为对应`id`即可,注意是字符串,不要漏掉双引号
+left column is `id`，right part is description，you should modify `up_lang` field as `id` in `config.json`. ** IT'S STRING DON't FORGET DOUBLE QUOTATION**
 
-## Codeforces handle配置 可以填邮箱吗
+## can i use email as handle in Codeforces?
 
-目前根据实现来说，填写邮箱可以模拟登录和提交，但是在获取提交结果时，目前用的是官方的api，官方api不支持邮箱，所以无法拉去结果。
+according to current tool's implement, if you config in that way, you can login and submit, but the tool is using codeforces' official api to get the result, and the official api doesn't support `email` handle, so it can't fetch the result.
