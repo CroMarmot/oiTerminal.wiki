@@ -8,4 +8,4 @@ Welcome to the oiTerminal wiki!
 
 ## [v0.2](https://github.com/CroMarmot/oiTerminal/tree/He)
 
-暂不支持atcoder, CF正常使用
+AtCoder, Codeforces supported, Check <https://cromarmot.github.io/oiTerminal/usage0.2/index.html>
